@@ -15,6 +15,8 @@ def connect():
     db = duckdb.connect(str(store.folder(release) / "players.duckdb"), read_only=True)
     try:
         attach(db, store.folder(cricket) / "cricsheet.duckdb")
+        from .bowling import install_master
+        install_master(db)
     except Exception:
         db.close()
         raise

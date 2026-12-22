@@ -20,12 +20,15 @@ def versions():
     files = [p for folder in ("engine", "pipelines", "semantic_layer", "config")
              for p in (ROOT / folder).rglob("*") if p.suffix in (".py", ".sql", ".json")]
     metrics = [ROOT / p for p in ("semantic_layer/metrics.sql", "semantic_layer/__init__.py",
-                                   "config/competition_aliases.json")]
+                                   "config/competition_aliases.json", "semantic_layer/master_balls.sql",
+                                   "pipelines/players/bowling.py")]
     return dict(engine=(ROOT / "VERSION").read_text().strip(), code=fingerprint(files),
                 metrics=fingerprint(metrics), duckdb=duckdb.__version__)
 
 
 def open_db(paths, provider):
+    if provider == "cricsheet" and "players" in paths:
+        provider = "players"
     db = duckdb.connect(str(paths[provider]), read_only=True)
     try:
         if provider in ("players", "cricsheet"):
@@ -33,6 +36,8 @@ def open_db(paths, provider):
             if provider == "players":
                 from pipelines.players.provider import attach
                 attach(db, paths["cricsheet"])
+                from pipelines.players.bowling import install_master
+                install_master(db)
             install(db, attached=provider == "players")
         elif provider == "auction":
             from pipelines.auction import install_views

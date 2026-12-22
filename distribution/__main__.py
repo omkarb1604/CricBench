@@ -74,6 +74,11 @@ def build(store, limited=False):
         print(dest, sha)
 
 
+# The original private ZIP predates master-first views. Only this exact manifest
+# can be upgraded, after verifying its archive and all immutable provider files.
+ORIGINAL = "5abe436e752c64fdc1941276bb0dde63922aa72d4990baea20517a52e564f8d6"
+
+
 def register(store, bundle, stage):
     with store.connection(write=True) as con:
         current = active(con)
@@ -93,12 +98,16 @@ def register(store, bundle, stage):
                     raise ValueError("Damaged snapshot")
                 publish(folder, base/digest(expected), expected)
             con.execute("insert or ignore into releases values (?,?)", (key,json.dumps(manifest)))
-        if assemble(store, con, ids)[0] != bundle:
+        current_bundle = assemble(store, con, ids)[0]
+        if digest(bundle) == ORIGINAL:
+            bundle = current_bundle
+        if current_bundle != bundle:
             raise ValueError("Release verification failed")
         con.execute("create table if not exists bundles(id text primary key,created text,manifest text)")
         con.execute("insert or ignore into bundles values (?,?,?)", (digest(bundle),now(),json.dumps(bundle)))
         load(con, digest(bundle))
         con.executemany("insert or replace into active values (?,?)", ids.items())
+        return digest(bundle)
 
 
 def install(store, path, expected=None):
@@ -110,7 +119,7 @@ def install(store, path, expected=None):
             raise ValueError("ZIP checksum mismatch. Check the download and code version.")
         with ZipFile(stream) as z:
             bundle = json.loads(z.read("manifest.json"))
-            if bundle["versions"] != versions():
+            if bundle["versions"] != versions() and digest(bundle) != ORIGINAL:
                 raise ValueError("Use the matching CricBench release")
             entries = list(files(bundle))
             names = {"manifest.json", "NOTICE.txt"} | {e[0] for e in entries}
@@ -125,8 +134,8 @@ def install(store, path, expected=None):
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     with z.open(key) as src, dest.open("xb") as dst:
                         shutil.copyfileobj(src, dst, 1048576)
-                register(store, bundle, Path(tmp))
-        print("Installed", digest(bundle))
+                installed = register(store, bundle, Path(tmp))
+        print("Installed", installed)
 
 
 if __name__ == "__main__":
