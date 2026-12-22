@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cricket analysis"
+  short_description: "CricBench — Cricket analysis workflow"

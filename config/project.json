@@ -1,0 +1,40 @@
+{
+  "paths": {
+    "sources": "data/source",
+    "canonical": "data/canonical",
+    "releases": "data/releases",
+    "outputs": "outputs"
+  },
+  "refresh_policy": {
+    "regular": ["cricsheet", "espn"],
+    "annual_on_request": ["ipl_auction"],
+    "targeted_on_request": ["ndtv"],
+    "manual_recovery_only": ["cricmetric"]
+  },
+  "coverage": {
+    "player_enrichment": {
+      "scope": "all_players",
+      "fields": ["batting_hand", "bowling_arm", "bowling_style", "country", "birth_date", "playing_role"],
+      "priority_applies_to": "follow_up_only",
+      "report_all_missing_fields": true
+    },
+    "priority_competitions": [
+      "IPL", "PSL", "SA20", "BBL", "ILT20", "MLC", "SMAT", "CPL",
+      "The Hundred", "LPL", "Super Smash", "T20 Blast"
+    ],
+    "player_type_priority": {
+      "international_formats": ["Test", "ODI", "T20I"],
+      "country_group_size": 15,
+      "country_group_definition": [
+        "India", "Australia", "England", "New Zealand", "South Africa",
+        "Pakistan", "Sri Lanka", "Bangladesh", "Afghanistan", "West Indies",
+        "Zimbabwe", "Ireland", "Netherlands", "Scotland", "Nepal"
+      ],
+      "effective_date": "2026-12-22",
+      "criteria_match": "any",
+      "criteria": ["priority_competition", "major_nations_fixture", "top_country_representation"]
+    },
+    "report_all_competitions": true,
+    "missing_metadata_blocks_release": false
+  }
+}
