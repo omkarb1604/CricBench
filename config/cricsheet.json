@@ -1,0 +1,36 @@
+{
+  "release": "2026-12-22T003541244471Z",
+  "files": {
+    "all_male_2026-12-21.zip": "fc8e645d90ac2090eb051522d8b79e528b20799cc1bf09a399c31950fa7146a2",
+    "icc_mens_cricket_world_cup_male_json.zip": "f92e80d730e21bea2ec96954bfcca05206380a6def27fd45f2b8ad0dbca0a3e9",
+    "icc_mens_t20_world_cup_male_json.zip": "10e9b41c63e1ea9136bd7db9a8c929e4b52ef033632f013ad834992c429fcf27",
+    "batters/L.csv": "b6d60d96043d8ddf5dcc4d1b83b3d4ce7b0be9d6dac4d0cbd073411e8a622300",
+    "batters/L_new.csv": "b0fb1a1ed19045b34fa9db5ba347c44fff53d6de0f6bd92986d69fe4280facc4",
+    "batters/R.csv": "0b926d661ace0cb765121c5c4dee16f26576c2d52c61a4ca4ef5cd31943b20da",
+    "batters/R_new.csv": "0cb5394d233194ad5ec02aae3299dffe465933bdf5972679a452393ae8d15c85",
+    "bowlers/LAC.csv": "ded3bd81c702f0be11fdbac1133a3a4cce92999b607e32e7645bc642599b18df",
+    "bowlers/LAC_new.csv": "379df59f8e63d89733da5d8593e8219355452cc9099c554ca5e77de21e05d6ae",
+    "bowlers/LAFM.csv": "656639602576d18e52745d974a9b4cbc63e32345e0c8643d5b8c5014e604db28",
+    "bowlers/LAFM_new.csv": "5878bb92ee4ec83423a9c2df9dbd42dd172118aceaa25cbfecfc2f66c9692ee1",
+    "bowlers/LAO.csv": "b117c85d38cea4660eea35420fb76e719d2a64fc73e01524377231d094691736",
+    "bowlers/LAO_new.csv": "fd5c212ce13410a4734f930a9af8bf2fc479ccf674049b020b1f430e691bb944",
+    "bowlers/RAFM.csv": "a99b6b5aca18d4d54873b6931b5e8479a25a873e8f019c27d6d714a98646ba34",
+    "bowlers/RAFM_new.csv": "3486efbf6b9831ab6c2d84bea44239d8794bf446f08a2f77bed13b7af2a3afe7",
+    "bowlers/RALS.csv": "60934605b9db31f159511581eb91dab867063eaa46b8cd5fffb91a40c898e619",
+    "bowlers/RALS_new.csv": "1357a1819f6f34525176ebc1e057a8179577a69a36aa95f65d603b966cd82817",
+    "bowlers/RAOS.csv": "00282f0d1e2ef5f60b6baf327dd25b4b853d48bf2581f677e405b25bca55a84d",
+    "bowlers/RAOS_new.csv": "40764e312623fbb569d3523c8f29ee7f4653ccfb2e7eda7c069f6c41a908d842",
+    "legacy_players.csv": "da7160343ede6dd1970baae2a772bd19a9f6a4abe453652c43b558f0b40d2d0c",
+    "player_profiles.csv": "157b4f0fb4a13d1fea9559612bcd34c0f13418bca81e6ad7e242b3516e35abe1",
+    "player_style_overrides.csv": "2399a7604404267815cc16d7ce487f778f61d51694949e8b89267667e38620c2"
+  },
+  "rows": {
+    "players": 7010,
+    "matches": 18845,
+    "playing_11s": 416052,
+    "deliveries": 10476440,
+    "match_events": 495,
+    "player_identities": 10634,
+    "player_profiles": 10589
+  }
+}

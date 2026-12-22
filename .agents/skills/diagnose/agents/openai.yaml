@@ -1,0 +1,3 @@
+interface:
+  display_name: "CricBench diagnostics"
+  short_description: "CricBench — CricBench diagnostics workflow"

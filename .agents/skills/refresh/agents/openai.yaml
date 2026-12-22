@@ -1,0 +1,3 @@
+interface:
+  display_name: "Cricket data updates"
+  short_description: "CricBench — Cricket data updates workflow"
