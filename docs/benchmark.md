@@ -1,6 +1,6 @@
-# Cricket accuracy benchmark v1.1
+# Cricket accuracy benchmark v1.2
 
-The 100 questions target release `5abe436e752c64fdc1941276bb0dde63922aa72d4990baea20517a52e564f8d6`. All four data snapshots are unchanged from Phase 10.5. The release adds the [bowling family corrections](metrics.md). Questions 1 and 2 explicitly reproduce the earlier recorded-style audit. Questions 3–10 use the reviewed cohort. Questions 11–14 use reviewed IPL subtypes. Version 1.1 changes Q013 and Q084 because Shreyas Iyer is classified as right-arm off spin.
+The 100 questions target release `a13269523b06727d573269e3eaf2b5f97e14566ca6468a9f50c6bf716f123c55`. All four data snapshots are unchanged from Phase 10.5. The release adds the [bowling family corrections](metrics.md). Questions 1 and 2 explicitly reproduce the earlier recorded-style audit. Questions 3–10 use the reviewed cohort. Questions 11–14 use reviewed IPL subtypes. Version 1.2 uses master-first profiles. Q011 excludes spin profiles with ambiguous subtypes. Version 1.1 changed Q013 and Q084 because Shreyas Iyer is classified as right-arm off spin.
 
 | Section | Count | What offline verification establishes |
 | --- | ---: | --- |

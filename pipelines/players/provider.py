@@ -36,7 +36,10 @@ def load(db, path, schema, rows):
 
 
 def attach(db, path):
-    db.execute("ATTACH '" + str(path).replace("'", "''") + "' AS cricket (READ_ONLY)")
+    db.execute("ATTACH IF NOT EXISTS '" + str(path).replace("'", "''") + "' AS cricket (READ_ONLY)")
+    actual = db.execute("select path from duckdb_databases() where database_name='cricket'").fetchone()
+    if not actual or Path(actual[0]).resolve() != Path(path).resolve():
+        raise ValueError("Already attached to a different cricket release")
 
 
 def build(inputs, output, parent):

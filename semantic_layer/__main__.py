@@ -20,6 +20,9 @@ COVERAGE = {
 def describe(db, provider):
     if provider == "cricsheet":
         install(db)
+    elif provider == "players":
+        from pipelines.players.bowling import install_master
+        install_master(db)
     elif provider == "auction":
         from pipelines.auction import install_views
         install_views(db)

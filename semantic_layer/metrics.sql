@@ -20,7 +20,8 @@ CREATE TEMP MACRO t20_phase(fmt,league,ov,reduced) AS
 CREATE TEMP MACRO bowling_family(style) AS
     CASE WHEN style IN ('Right Arm Leg Spin','Left Arm Orthodox',
                         'Right Arm Off Spin','Left Arm Chinaman') THEN 'spin'
-         WHEN style IN ('Right Arm Fast Medium','Left Arm Fast Medium','Right Arm Medium Fast','Right Arm Medium') THEN 'pace'
+         WHEN style IN ('Right Arm Fast Medium','Left Arm Fast Medium','Right Arm Medium Fast','Right Arm Medium','Left Arm Medium','Left Arm Medium Fast',
+                        'Left Arm Fast','Right Arm Fast','Right Arm Slow Medium','Left Arm Slow Medium') THEN 'pace'
          ELSE 'unknown' END;
 
 -- Reviewed IPL styles take precedence within a family. A profile classification is not a ball-tracking observation.
@@ -30,17 +31,7 @@ FROM player_identities WHERE bowling_type IS NOT NULL
 GROUP BY player_id HAVING count(distinct bowling_family(bowling_type))=1
     AND min(bowling_family(bowling_type))<>'unknown';
 
-CREATE TEMP VIEW ipl_families AS
-SELECT player_id,style,bowling_family(style) AS family,'IPL review: ' || player AS evidence
-FROM (VALUES
-    ('21d4e29b','Right Arm Medium Fast','Navdeep Saini'),
-    ('26989d80','Right Arm Medium','Shashank Singh'),
-    ('85ec8e33','Right Arm Off Spin','Shreyas Iyer'),
-    ('752f7486','Right Arm Leg Spin','Ishan Kishan'),
-    ('d2c2b2d5','Right Arm Off Spin','Sachin Tendulkar')
-) t(player_id,style,player);
-
-CREATE TEMP VIEW all_balls AS
+CREATE TEMP VIEW recorded_balls AS
 SELECT d.*, coalesce(a.canonical,d.competition) AS league,
        coalesce(i.style,d.bowler_bowling_type) AS analysis_bowling_type,
        bowling_family(d.bowler_bowling_type) AS recorded_bowling_group,
@@ -55,6 +46,7 @@ LEFT JOIN ipl_families i ON d.competition='IPL' AND d.bowler_id=i.player_id
     AND bowling_family(d.bowler_bowling_type) IN ('unknown',i.family)
 LEFT JOIN alias_families f ON d.bowler_id=f.player_id;
 
+-- INSTALL ANALYTICAL BALLS
 CREATE TEMP VIEW regulation_balls AS
 SELECT *, CASE WHEN legal_balls_so_far+legal_balls_remaining=120
        THEN t20_phase(match_type,league,"over",match_overs_reduced) END AS phase

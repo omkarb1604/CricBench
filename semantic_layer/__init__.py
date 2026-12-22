@@ -12,18 +12,31 @@ def install(db, attached=False):
     db.execute("create temp table competition_names(source_name varchar primary key, canonical varchar)")
     db.executemany("insert into competition_names values (?,?)", list(aliases.items()))
     if attached:
-        for name in ("deliveries", "matches", "player_identities", "match_events"):
+        for name in ("deliveries", "matches", "player_identities", "match_events", "playing_11s", "player_profiles", "players"):
             db.execute(f"create temp view {name} as from cricket.{name}")
-    db.execute(SQL.read_text())
-    # A match-only pack contains no style evidence. Avoid treating the few
-    # reviewed IPL examples in the code as a representative style sample.
-    if db.execute("select 1 from information_schema.tables where table_name='source_notice'").fetchone():
-        db.execute("""create or replace temp view ipl_families as
-            select null::varchar player_id, null::varchar style,
-                   null::varchar as family, null::varchar evidence where false""")
+    from pipelines.players.bowling import IPL_REVIEWS
+    db.execute("create temp table ipl_families(player_id varchar primary key, style varchar, family varchar, evidence varchar)")
+    before, after = SQL.read_text().split("-- INSTALL ANALYTICAL BALLS")
+    db.execute(before)
+    if not db.execute("select 1 from information_schema.tables where table_name='source_notice'").fetchone():
+        db.executemany("insert into ipl_families select ?,?,bowling_family(?),?",
+                       [(pid,style,style,"IPL review: "+name) for pid,(style,name) in IPL_REVIEWS.items()])
+    if attached:
+        db.execute(Path(__file__).with_name("master_balls.sql").read_text())
+    else:
+        db.execute("create temp view all_balls as from recorded_balls")
+    db.execute(after)
 
 
-def connect(with_players=False):
+def connect(with_players=None):
+    if with_players is None:
+        from pipelines.ingest import Store
+        store = Store()
+        try:
+            with store.connection() as con:
+                with_players = bool(con.execute("select 1 from active where provider='players'").fetchone())
+        except LookupError:
+            with_players = False
     if with_players:
         from pipelines.players import connect as open_db
     else:

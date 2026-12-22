@@ -1,6 +1,6 @@
 """CricBench v1. Question, analysis SQL and independently expressed check."""
-VERSION = "1.1"
-RELEASE = "5abe436e752c64fdc1941276bb0dde63922aa72d4990baea20517a52e564f8d6"
+VERSION = "1.2"
+RELEASE = "a13269523b06727d573269e3eaf2b5f97e14566ca6468a9f50c6bf716f123c55"
 CASES = []
 
 
@@ -14,8 +14,7 @@ def cricket(q, sql, ref, kind="calculation"):
 
 
 venue = "venue='Wankhede Stadium, Mumbai' and season_year between 2022 and 2026"
-spin = "bowler_bowling_type in ('Right Arm Leg Spin','Right Arm Off Spin','Left Arm Orthodox','Left Arm Chinaman')"
-spin = f"({spin} or bowler_id='85ec8e33')"
+spin = "bowler_id in (select cricsheet_id from player_master where bowling_family='spin')"
 legal = "countif(coalesce(wides,0)=0 and coalesce(noballs,0)=0)"
 charge = "sum(total_runs-coalesce(byes,0)-coalesce(legbyes,0)-coalesce(penalty,0))"
 kinds = "('bowled','caught','caught and bowled','lbw','stumped','hit wicket')"
@@ -44,10 +43,10 @@ for inn in (1,2):
             ("" if avg else " and "+spin))
 
 for style in ("Right Arm Leg Spin","Left Arm Orthodox","Right Arm Off Spin","Left Arm Chinaman"):
-    cricket(f"IPL 2022–26 at Wankhede Stadium, Mumbai. How many legal balls of {style} were bowled in regulation innings?",
+    cricket(f"IPL 2022–26 at Wankhede Stadium, Mumbai. How many legal balls classified specifically as {style} were bowled in regulation innings?",
         f"select sum(legal_delivery) from regulation_balls where league='IPL' and {venue} and analysis_bowling_type='{style}'",
-        f"select {legal} from deliveries where competition='IPL' and {venue} and innings<=2 and (bowler_bowling_type='{style}' or (bowler_id='85ec8e33' and '{style}'='Right Arm Off Spin'))")
-cricket("At Wankhede in IPL 2022–26, how many regulation delivery records lack a known bowling family?",
+        f"select {legal} from deliveries where competition='IPL' and {venue} and innings<=2 and bowler_id in (select cricsheet_id from player_master where bowling_subtype='{style}')")
+cricket("At Wankhede in IPL 2022–26, how many regulation delivery records have unknown family, excluding mixed profiles?",
     f"select count(*) from regulation_balls where league='IPL' and {venue} and bowling_group='unknown'",
     f"select count(*) from deliveries where competition='IPL' and {venue} and innings<=2 and bowler_bowling_type is null and bowler_id not in ('85ec8e33','26989d80','21d4e29b')","data")
 
