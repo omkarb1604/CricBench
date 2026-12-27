@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 from pipelines.ingest import ROOT, Store, digest
-from .cases import CASES, RELEASE, VERSION
+from .cases import CASES, RELEASE, SNAPSHOT_RELEASE, VERSION
 
 STAMP = dict(version=VERSION,release=RELEASE,suite=digest(CASES))
 LOCK = Path(__file__).with_name("checks.json")
@@ -46,10 +46,16 @@ def query(db,sql):
 
 
 def run():
-    from engine.releases import checked,open_db
+    from engine.releases import assemble, checked, ids, load, open_db
     store=Store()
     with store.connection() as con:
-        paths=checked(store,con,RELEASE)
+        try:
+            paths=checked(store,con,RELEASE)
+        except LookupError:
+            # The v1.2 bundle already pins the provider snapshots needed by v1.3.
+            manifest, paths = assemble(store, con, ids(load(con, SNAPSHOT_RELEASE)))
+            if digest(manifest) != RELEASE:
+                raise ValueError("Benchmark release mismatch. Restore matching code, dependencies and snapshots.")
     answers={}
     with ExitStack() as stack:
         dbs={}

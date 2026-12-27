@@ -9,7 +9,7 @@ from .plan import plan
 
 
 def main():
-    p = argparse.ArgumentParser(description="Offline by default. Only add --fetch contacts tracking.")
+    p = argparse.ArgumentParser(description="Work with local trajectory data. Only add --fetch contacts the source.")
     sub = p.add_subparsers(dest="command",required=True)
     sub.add_parser("build")
     sub.add_parser("verify")

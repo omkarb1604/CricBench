@@ -28,7 +28,7 @@ Implement the Adapter protocol in pipelines/ingest.py. Use a stable provider ID.
 
 1. acquire writes a complete set of files in the provided staging folder. Return a mapping from each relative POSIX filename to its origin. Only raise TransientError for temporary acquisition failures. Each retry starts in a fresh directory, with exponential delays and three attempts by default.
 2. build reads staged sources without modifying them and writes self-contained outputs. Validate external data and close all writers before returning.
-3. validate raises on integrity failure and returns a nonempty JSON object containing observed counts and coverage gaps. Use provider-specific rules. The generic local adapter copies files unchanged, checks supplied hashes, ZIP integrity and CSV keys. It does not reconcile repeated tracking rows or validate cricket semantics.
+3. validate raises on integrity failure and returns a nonempty JSON object containing observed counts and coverage gaps. Use provider-specific rules. The generic local adapter copies files unchanged, checks supplied hashes, ZIP integrity and CSV keys. It does not reconcile repeated trajectory data rows or validate cricket semantics.
 
 ## Storage and recovery
 

@@ -1,7 +1,7 @@
 {
-  "version": "1.2",
-  "release": "a13269523b06727d573269e3eaf2b5f97e14566ca6468a9f50c6bf716f123c55",
-  "suite": "7c17497d184ed67b4acef9943b6a1dfaac854cbd43fcb5176dcfcfa5a22ff76f",
+  "version": "1.3",
+  "release": "ce2d293979bbe37976eeb6a85ddcd11103cbf8507a84b427e0005f8c8b11aa2d",
+  "suite": "43d78e4fd13704be4b1b6e4bbe724c74eb44606d7814032df639186373b8a97c",
   "answers": {
     "Q001": "4e45f250932431a30cf4ff8a664ae9cc82387e36c8a69dc3c6bb5c30ae082f22",
     "Q002": "5b94e73b316871aac628bed70fd0779dc21ecd2fe04ed7e4396a8ad00daee648",

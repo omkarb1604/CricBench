@@ -13,7 +13,7 @@ From the project root with the project Python environment, use the full IDs prin
 | diff OLD NEW | Compare saved manifests. Changed file and relation lists include additions and removals. Count pairs are ordered old then new. |
 | rollback ID | Verify the target and switch all active pointers in one SQLite transaction. |
 
-Capture before an update and again after provider validation. Record the release ID and corresponding Git commit alongside any benchmark. If a provider changed independently, capture again before citing a combined release. An auction-only installation is valid. Player Master requires its matching Cricsheet snapshot and coverage policy. tracking candidates remain provisional. An unresolved field or alias is reported without blocking capture.
+Capture before an update and again after provider validation. Record the release ID and corresponding Git commit alongside any benchmark. If a provider changed independently, capture again before citing a combined release. An auction-only installation is valid. Player Master requires its matching Cricsheet snapshot and coverage policy. Fixture links for trajectory data remain provisional. An unresolved field or alias is reported without blocking capture.
 
 ## Replay an earlier question
 
@@ -26,7 +26,7 @@ with replay(release_id, "players") as db:
     print(db.sql("select field, count(*) from missing_fields group by field order by field").fetchall())
 ```
 
-For row-level review inspect identity_review, ambiguous_aliases and missing_fields on that connection. With tracking and Cricsheet installed inspect fixtures left joined to fixture_candidates on match_id = tracking_match_id. A candidate is a possible match only.
+For row-level review inspect identity_review, ambiguous_aliases and missing_fields on that connection. With trajectory data and Cricsheet installed, left join `fixtures` to `fixture_candidates` on `fixtures.match_id = fixture_candidates.tracking_match_id`. The trajectory data match ID keeps its existing SQL column name for compatibility. A candidate is a possible match only.
 
 ## Recovery boundaries
 

@@ -1,4 +1,4 @@
-"""Original local tracking codebook. Direction and length labels remain hypotheses."""
+"""Original local codebook for trajectory data. Direction and length labels remain hypotheses."""
 import math
 import re
 

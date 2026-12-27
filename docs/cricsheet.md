@@ -1,6 +1,6 @@
 # Cricsheet offline baseline
 
-See [manual updates and change reports](manual-updates.md) for new matches, profiles, tracking tracking and IPL seasons.
+See [manual updates and change reports](manual-updates.md) for new matches, profiles, trajectory data and IPL seasons.
 
 This provider targets the audited men's release `2026-12-22T003541244471Z` through 21 December 2026. It builds a DuckDB database from YAML, two event archives and 19 frozen player inputs. The input specification and reference fingerprints are in config/cricsheet.json and config/cricsheet_checks.json. They contain no personal source paths.
 
@@ -41,7 +41,7 @@ Use player_profiles and player_identities for ID-based work. A player can have m
 
 ## Update policy
 
-This is a fixed-snapshot builder. It performs no live collection or scheduled refresh. The intended regular sources are Cricsheet and ESPN. Preserve verified styles if ESPN fails and report outstanding records. Cricmetric recovery is manual and limited to available style evidence. It cannot be assumed to replace profile metadata. Auction work is annual on request. tracking is pulled only for a requested scope.
+This is a fixed-snapshot builder. It performs no live collection or scheduled refresh. The intended regular sources are Cricsheet and ESPN. Preserve verified styles if ESPN fails and report outstanding records. Cricmetric recovery is manual and limited to available style evidence. It cannot be assumed to replace profile metadata. Auction work is annual on request. Trajectory data imports cover only the requested scope.
 
 ## Bowling figures
 

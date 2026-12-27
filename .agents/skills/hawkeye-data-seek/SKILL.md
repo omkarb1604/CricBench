@@ -1,9 +1,9 @@
 ---
 name: hawkeye-data-seek
-description: Answer cricket speed, pitch line, length and shot questions or plan targeted tracking pulls.
+description: Answer cricket speed, pitch line, length and shot questions or plan targeted trajectory data imports.
 ---
 
-# tracking tracking
+# Trajectory data
 
 Read instructions/core.md from the CricBench root before acting.
 

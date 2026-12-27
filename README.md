@@ -2,9 +2,9 @@
 
 **Have a private data ZIP?** Follow the [one-time installation guide](docs/distribution.md) to install all four providers and enable independent refreshes.
 
-See [manual updates and change reports](docs/manual-updates.md) for new matches, profiles, tracking tracking and IPL seasons.
+See [manual updates and change reports](docs/manual-updates.md) for new matches, profiles, trajectory data and IPL seasons.
 
-A portable workspace for local cricket analysis. The current build includes Cricsheet, the Player Master, tracking tracking and independent IPL auctions with read-only DuckDB access. Private datasets and Python environments are excluded from Git. See [Cricsheet setup and queries](docs/cricsheet.md).
+A portable workspace for local cricket analysis. The current build includes Cricsheet, the Player Master, trajectory data and independent IPL auctions with read-only DuckDB access. Private datasets and Python environments are excluded from Git. See [Cricsheet setup and queries](docs/cricsheet.md).
 
 ## Quick start
 
@@ -29,7 +29,7 @@ For offline setup with compatible wheels in .cricbench/wheels, omit --online. Ad
 - [Cricket metrics, SQL examples and live schema catalog](docs/metrics.md)
 
 - [IPL auction tables and offline rebuild](docs/auction.md)
-- [Targeted tracking tracking and interpretation notes](docs/tracking.md)
+- [Trajectory data imports and interpretation notes](docs/tracking.md)
 - [Player Master, identities, age and coverage](docs/players.md)
 
 - [Ingestion interface and recovery](docs/ingestion.md)

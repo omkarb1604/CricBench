@@ -61,22 +61,30 @@ class Target(unittest.TestCase):
 
     def test_targeted_merge(self):
         import duckdb
-        from pipelines.tracking.provider import build
+        from pipelines.tracking.provider import Tracking, build
         from pipelines.tracking.target import Additional, requested, parse
         source = self.tmp/"source"
         source.mkdir()
         dest = self.tmp/"dest"
         dest.mkdir()
+        retained = self.tmp/"retained"
+        retained.mkdir()
         output = self.tmp/"out"
         output.mkdir()
         urls = requested([self.url,self.url],source)
         self.assertEqual(len(urls),1)
         with patch("pipelines.tracking.target.retrieve",
                    return_value=sum([parse(self.payload,n) for n in range(1,5)],[])):
-            Additional(source,"t20i-2026",urls,4).acquire(dest)
+            labels = Additional(source,"t20i-2026",urls,4).acquire(dest)
+        raw = f"t20i-2026/raw/{self.key}.csv"
+        links = "t20i-2026/links.csv"
+        self.assertEqual(labels, {raw: self.url, links: f"tracking/{links}"})
         self.assertFalse(requested([self.url],dest))
-        build(dest,output)
+        self.assertEqual(Tracking(dest).acquire(retained),
+                         {raw: f"tracking/{raw}", links: f"tracking/{links}"})
+        build(retained,output)
         with duckdb.connect(str(output/"tracking.duckdb"),read_only=True) as db:
+            self.assertEqual(db.execute("select match_id,match_url from fixtures").fetchone(),(self.key,self.url))
             self.assertEqual(db.execute("select deliveries,innings_seen,shots from match_coverage").fetchone(),(8,4,0))
             self.assertEqual(db.execute("select count(*) from partial_coordinates where possible_p5=20").fetchone(),(4,))
             self.assertEqual(db.execute("select release_side(10,'Right'),release_side(10,'Left'),release_side(10,NULL)").fetchone(),

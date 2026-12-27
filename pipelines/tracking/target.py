@@ -1,4 +1,4 @@
-"""Explicit tracking scorecards only. No crawling, polling or automatic retries."""
+"""Fetch trajectory data only for explicitly selected scorecards."""
 import csv
 import json
 import re
@@ -13,7 +13,7 @@ ENDPOINT = "https://feeds.example.invalid/sportz/cricket/xml/"
 def scorecard_id(url):
     u = urlsplit(url.strip())
     if u.scheme != "https" or u.hostname not in {"alternate-scores.example.invalid", "scores.example.invalid"}:
-        raise ValueError("Expected an HTTPS tracking scorecard")
+        raise ValueError("Expected an HTTPS scorecard URL from a supported host")
     key = u.path.rstrip("/").split("/")[-1].split("-")[-1]
     match_date(key)
     return key
@@ -46,7 +46,7 @@ def read_remote(url):
     import requests
     response = requests.get(url, timeout=30, allow_redirects=False)
     if response.status_code != 200:
-        raise RuntimeError(f"tracking HTTP {response.status_code}. Stopped without retry.")
+        raise RuntimeError(f"Trajectory data request returned HTTP {response.status_code}. Stopped without retry.")
     return response.json()
 
 
@@ -104,5 +104,6 @@ class Additional(Tracking):
                     if new:
                         writer.writerow(["match_url","match_id","season","season_slug"])
                     writer.writerow([url,key,slug,slug])
-                labels[links.relative_to(folder).as_posix()] = "tracking/"+slug+"/links.csv"
+                rel = links.relative_to(folder).as_posix()
+                labels[rel] = f"{self.provider}/{rel}"
         return labels

@@ -1,6 +1,6 @@
 # IPL auctions, 2008–2027
 
-See [manual updates and change reports](manual-updates.md) for new matches, profiles, tracking tracking and IPL seasons.
+See [manual updates and change reports](manual-updates.md) for new matches, profiles, trajectory data and IPL seasons.
 
 Open a read-only connection with `from pipelines.auction import connect` and `db = connect()`. Start with `FROM season_coverage ORDER BY season`. The three convenience views exist in this connection only.
 

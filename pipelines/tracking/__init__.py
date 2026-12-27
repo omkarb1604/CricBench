@@ -1,4 +1,4 @@
-"""Read local tracking data, optionally with provisional fixture links."""
+"""Read local trajectory data, optionally with provisional fixture links."""
 from pipelines.ingest import Store
 
 

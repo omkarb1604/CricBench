@@ -7,10 +7,10 @@ Local, read-only inspection of three sibling projects. This is a baseline for re
 | Source | Working baseline | Preserve for reproducibility | Exclude from default distribution |
 |---|---|---|---|
 | Cricsheet data | releases/2026-12-22T003541244471Z | manifest, release player_inputs, matched all_male_2026-12-21.zip, two event ZIPs, pipeline, semantic_layer, sample_queries, seven project skills, manual recovery provenance | Other seven releases, legacy CSV archives, personal reports, environment, local settings |
-| tracking_data | outputs for eight editions | run.py, src, manifests, matching raw inputs and enriched records, link discovery skill from Cricsheet | archive/legacy-tools, repeated records in analytical tables |
+| Trajectory data | outputs for eight editions | run.py, src, manifests, matching raw inputs and enriched records, link discovery skill from Cricsheet | archive/legacy-tools, repeated records in analytical tables |
 | IPL_auction_data | ipl_auction.duckdb and build_snapshot.zip | Official documents, raw extracts, alias tables, conversion rules, historical overrides, views and .cycles/verify.py for review | .staging2027-complete, intermediate DBs, personal interpreter link |
 
-Cricsheet uses about 6 GB locally. Only .gitignore, memory/project_cricsheet_pipeline.md and pipeline/build_pipeline.py are tracked. tracking and auction are outside Git here. A clone alone cannot recreate the system.
+Cricsheet uses about 6 GB locally. Only .gitignore, memory/project_cricsheet_pipeline.md and pipeline/build_pipeline.py are tracked. The original trajectory and auction datasets are outside Git. A clone alone cannot recreate the system.
 
 ## Cricsheet checks
 
@@ -22,7 +22,7 @@ ESPN 1093631 links Hamza Khan (44a5f2b2) and Babar Ali (c65e0275). The latter's 
 
 The economy and strike rate examples in semantic_layer/metrics.yaml conflict with the analyze skill. Exclude byes, leg byes and penalties, credit only bowler dismissals and cover both dismissal slots. Wankhede IPL 2022–26 check using four known spin categories reproduced 1,950 legal balls, 2,660 runs and 83 wickets in innings one, then 1,918, 2,750 and 90. The original cohort had no second dismissal field populated.
 
-## tracking checks
+## Trajectory data checks
 
 Counts use match_id, innings and Id per edition. Speed means numeric speed_kmph, pitch means populated p5_pitch_length alone, and shots means non-null Shot_type. Dash indicates absent column. No repeated key differed on these three measures in the all-text comparison.
 
@@ -46,7 +46,7 @@ Manifests also repeat links in some years. src/pipeline.py concatenates match ou
 - T20 WC 2024 inca06152024239635, usir06142024239632, slnp06112024239625
 - T20 WC 2026 irzm02172026268096, nzpk02212026268112
 
-IPL 2022–24 edition key totals equal Cricsheet's delivery totals. For 2025 and 2026, daily comparison using the date embedded in tracking IDs found differences matching Cricsheet match 1473495 on May 8 (63 rows), match 1473469 innings 3–4 (10) and match 1529281 innings 3–4 (4). This explains the counts provisionally. It is not a verified delivery crosswalk.
+IPL 2022–24 edition key totals equal Cricsheet's delivery totals. For 2025 and 2026, daily comparison using the date embedded in the trajectory data match IDs found differences matching Cricsheet match 1473495 on May 8 (63 rows), match 1473469 innings 3–4 (10) and match 1529281 innings 3–4 (4). This explains the counts provisionally. It is not a verified delivery crosswalk.
 
 ## Auction checks
 
@@ -57,7 +57,7 @@ The root ZIP passed CRC checks. Nine top-level .cycles Python scripts matched ar
 ## Dependencies and release gates
 
 - Cricsheet refresh.sh orchestrates cricsheet_download.sh, refresh_player_styles.py and refresh_duckdb.py. Sources include cricsheet.org/downloads/all_male.zip, event downloads, cricsheet.org/register/people.csv and site.web.api.espn.com/apis/common/v3/sports/cricket/8048/athletes. Keep manual Cricmetric recovery separate. Bash, curl, unzip, fcntl and symlinks need portability review.
-- tracking uses alternate-scores.example.invalid results and feeds.example.invalid/sportz/cricket/xml, pandas, requests and beautifulsoup4. The hawkeye-data-seek skill and write-manifest.py hardcode the original path. The skill's edition list misses IPL 2022. Resolve external-access rules explicitly for recipients.
+- The original trajectory data pipeline uses source results pages and an innings commentary feed, with pandas, requests and beautifulsoup4. The hawkeye-data-seek skill and write-manifest.py hardcode the original path. The skill's edition list misses IPL 2022. Resolve external-access rules explicitly for recipients.
 - Auction fetch.py uses curl and www.cricbuzz.com/api/cricket-auction/. Preserve original source URLs on records and the archived official documents privately until permissions are known.
 - Preserve analyze, visualize, refresh, deep-dive, hawkeye-data-seek, cricmetric-refresh and create-site knowledge. ChatGPT Sites and local reference decks require separate capability and rights checks. No general auction skill or verified three-provider ID mapping was identified.
 - Before distribution, verify data and reference rights, rebuild offline, compare source and rebuilt tables in both directions, reconcile player and tracking exceptions, test a clean install with original folders unavailable, then run identical benchmark questions across harnesses. No distribution clearance is implied.

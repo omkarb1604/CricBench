@@ -14,7 +14,7 @@ class Benchmark(unittest.TestCase):
         self.assertEqual(Counter(c["kind"] for c in CASES),
                          {"data":27,"calculation":53,"judgement":20})
         saved=json.loads(LOCK.read_text())
-        self.assertEqual(saved["suite"],STAMP["suite"])
+        self.assertEqual({key: saved[key] for key in STAMP}, STAMP)
         self.assertEqual(set(saved["answers"]),{q["id"] for q in CASES})
         for q,case in zip(package["questions"],CASES):
             self.assertEqual(q.keys()-{"id","provider","question","options"},set())

@@ -144,7 +144,7 @@ def main():
     args = parser.parse_args()
     if args.action=="refresh":
         if args.fetch and args.provider not in ("players","cricsheet"):
-            parser.error("--fetch applies to cricsheet or players. Use tracking add for selected tracking URLs.")
+            parser.error("--fetch applies to cricsheet or players. Use tracking add with selected scorecard URLs for trajectory data.")
         if args.inbox and args.provider=="tracking":
             parser.error("tracking uses its retained snapshot or data/tracking_seed")
     if any(p.is_symlink() for p in (HOME,ENV,WHEELS,HOME/"tmp")):

@@ -18,7 +18,7 @@ Return the dated outputs/refresh-*/refresh-changes.md file. Inspect added and re
 
 ## “Get India's T20 tracking from the last six months”
 
-Run `python3 cricbench.py tracking plan --team India --months 6`. Follow [tracking](tracking.md) to identify missing scorecard URLs, preview with tracking add and fetch only the approved URLs. This is a separate, targeted operation. Investigate any apparent duplicate fixture before downloading. No tracking requests belong to the regular refresh.
+Run `python3 cricbench.py tracking plan --team India --months 6`. Follow the [trajectory data guide](tracking.md) to identify missing scorecard URLs, preview with tracking add and fetch only the approved URLs. Investigate any apparent duplicate fixture before downloading. Trajectory data requests run separately from regular refreshes.
 
 ## “The 2028 auction happened. Update everything we did for 2027.”
 

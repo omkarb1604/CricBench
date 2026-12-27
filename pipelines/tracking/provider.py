@@ -1,4 +1,4 @@
-"""Rebuild tracking tables from immutable per-match inputs without web access."""
+"""Rebuild trajectory data tables from immutable per-match inputs without web access."""
 import csv
 import re
 import shutil
@@ -31,7 +31,7 @@ RAW = [col.split()[0] for col in COLUMNS.split(",")][4:26]
 def match_date(key):
     match = re.fullmatch(r"[a-z]+([0-9]{8})[0-9]+", key)
     if not match:
-        raise ValueError(f"Unexpected tracking match ID {key}")
+        raise ValueError(f"Unexpected trajectory data match ID {key}")
     return datetime.strptime(match[1], "%m%d%Y").date()
 
 
@@ -157,7 +157,7 @@ class Tracking:
                 dest = folder/rel
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(path,dest)
-                labels[rel.as_posix()] = "tracking/"+rel.as_posix()
+                labels[rel.as_posix()] = f"{self.provider}/{rel.as_posix()}"
         return labels
 
     build = staticmethod(build)

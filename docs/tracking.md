@@ -1,6 +1,6 @@
-# tracking tracking
+# Trajectory data
 
-tracking is an independent, targeted source. No scheduled refresh, result-page crawling, or automatic network fallback. Ordinary CricBench queries read local data only.
+Trajectory data imports are independent and targeted. No scheduled refresh, result-page crawling, or automatic network fallback. Ordinary CricBench queries read local data only.
 
 ## Asking for recent India T20Is
 
@@ -12,13 +12,13 @@ python -B -m pipelines.tracking plan --team India --months 6 --until 2026-12-22
 
 The example covers 22 June through 22 December inclusive. The local Cricsheet release stops on 21 December. Report that cutoff. The plan lists 23 fixtures and makes zero web requests. Local dates use whole calendar months. The plan uses men's international T20 and IT20 records, excluding IPL and domestic matches.
 
-Only the optional plan and connect(with_fixtures=True) use Cricsheet. fixture_candidates requires a unique match in both directions on competition family, match date encoded in the tracking ID and delivery counts in each of innings 1 and 2. Candidates are provisional. Recheck team names, the date and scorecard before interpreting collisions or assuming a game is missing. Extra innings never join by ball number. There is no player or delivery crosswalk.
+Only the optional plan and connect(with_fixtures=True) use Cricsheet. fixture_candidates requires a unique match in both directions on competition family, match date encoded in the source match ID and delivery counts in each of innings 1 and 2. Candidates are provisional. Recheck team names, the date and scorecard before interpreting collisions or assuming a game is missing. Extra innings never join by ball number. There is no player or delivery crosswalk.
 
 ## Targeted updates
 
-1. Review local fixtures, match_coverage and raw inputs first. After explicit approval, obtain tracking scorecard links for the specific gaps. The command accepts exact tracking URLs. It does not discover scorecards from Cricsheet IDs. Use an existing season slug or t20i-YYYY for international fixtures outside the World Cup.
+1. Review local fixtures, match_coverage and raw inputs first. After explicit approval, obtain the exact scorecard URLs for the specific gaps. The [tracking importer](../pipelines/tracking/target.py) lists the accepted hosts. It does not discover scorecards from Cricsheet IDs. Use an existing season slug or t20i-YYYY for international fixtures outside the World Cup.
 2. Preview with `python -B -m pipelines.tracking add --edition t20i-2026 URL1 URL2`. Substitute the actual links. No requests are made. Duplicates and every match with a local raw file are skipped. A link without tracking could mean no play. Do not blindly retry it.
-3. Only after approval, install the optional requests dependency from requirements-enrichment.txt if needed and append `--fetch`. Requests go to feeds.example.invalid for the selected innings, serially, with a two-second pause per request. There are no automatic retries or extra innings probes. Default is two innings. Use `--innings 1`, 3 or 4 only when the scorecard supports that expectation. Group matches by expected innings. A transport or parse failure stops the batch. Completed innings remain in data/tracking_cache for the next explicitly approved attempt. Existing raw matches are never automatically repaired or replaced.
+3. Only after approval, install the optional requests dependency from requirements-enrichment.txt if needed and append `--fetch`. Requests go to the source commentary feed for the selected innings, serially, with a two-second pause per request. There are no automatic retries or extra innings probes. Default is two innings. Use `--innings 1`, 3 or 4 only when the scorecard supports that expectation. Group matches by expected innings. A transport or parse failure stops the batch. Completed innings remain in data/tracking_cache for the next explicitly approved attempt. Existing raw matches are never automatically repaired or replaced.
 4. The active snapshot changes only after validation. Review coverage after each import. A nonempty response can still be incomplete. Compare with the scorecard when necessary. Do not label a single innings as a failure without evidence.
 
 ## Read and rebuild
@@ -35,7 +35,7 @@ Use `python -B -m pipelines.tracking verify` for hashes and delivery totals. The
 
 Use (match_id, innings, Id) as the key. Numeric Id is provider-specific. The complete raw files remain in the source snapshot. balls contains the selected analytical columns and unmodified Ball_Line_Length, Ball_Speed and ZAD. The codebook in pipelines/tracking/codes.py is an interpretation, not provider documentation. Wides and no-balls include compound Detail codes. delivery_faced excludes wides. legal_delivery excludes both. Check coverage for each sample and preserve unknowns.
 
-The following results describe the initial eight editions. See data/tracking_reconciliation.json on the original installation for the per-field comparison. All 190,231 exported rows had matching raw keys. The 68,792 additional copies agree on the compared tracking and scoring fields after numeric comparison. 513 of 525 listed matches have rows. Four have only one innings. The 12 missing matches have no assigned explanation. There are 495 loose match candidates. The seven table Cricsheet database remains unchanged.
+The following results describe the initial eight editions. The original installation's private reconciliation report records the per-field comparison. All 190,231 exported rows had matching raw keys. The 68,792 additional copies agree on the compared tracking and scoring fields after numeric comparison. 513 of 525 listed matches have rows. Four have only one innings. The 12 missing matches have no assigned explanation. There are 495 loose match candidates. The seven table Cricsheet database remains unchanged.
 
 - balls.speed_kmph accepts finite positive numeric values with kph or no unit. Seven mph-labelled strings remain unresolved. The speed_review view includes those, invalid strings and eight positive readings outside a provisional 45–165 kph screen. Use screened_balls for exploratory rankings and report this screen. Never silently rescale.
 - Pitch codes use one-based positions P1 through P6. There is no extra P0 in the observed strings. Four-value rows keep only P1–P4. Of 6,122 such rows, 3,752 mention full toss in commentary, compared with 137 of 111,495 six-value rows. Missing pitch data alone cannot prove a full toss.

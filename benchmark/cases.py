@@ -1,6 +1,7 @@
 """CricBench v1. Question, analysis SQL and independently expressed check."""
-VERSION = "1.2"
-RELEASE = "a13269523b06727d573269e3eaf2b5f97e14566ca6468a9f50c6bf716f123c55"
+VERSION = "1.3"
+RELEASE = "ce2d293979bbe37976eeb6a85ddcd11103cbf8507a84b427e0005f8c8b11aa2d"
+SNAPSHOT_RELEASE = "a13269523b06727d573269e3eaf2b5f97e14566ca6468a9f50c6bf716f123c55"
 CASES = []
 
 
@@ -129,20 +130,20 @@ for question,sql,ref in [
     add("players","calculation",question,sql,ref)
 
 for q,sql,ref in [
-    ("How many tracking fixtures are listed?","select sum(listed) from coverage","select count(distinct match_id) from fixtures"),
+    ("How many fixtures are listed in the trajectory data?","select sum(listed) from coverage","select count(distinct match_id) from fixtures"),
     ("How many listed fixtures have no ball data?","select sum(listed-with_data) from coverage","select count(*) from fixtures anti join balls using(match_id)"),
     ("How many IPL 2024 matches have ball data?","select with_data from coverage where season_slug='ipl-2024'","select count(distinct match_id) from balls where season_slug='ipl-2024'"),
-    ("Count all unique tracking delivery keys.","select count(distinct (match_id,innings,Id)) from balls","select 121439"),
-    ("Count complete pitch pairs across all tracking data.","select sum(pitch_pairs) from coverage","select count(*) from balls where p5 is not null and p6 is not null"),
+    ("Count all unique delivery keys in the trajectory data.","select count(distinct (match_id,innings,Id)) from balls","select 121439"),
+    ("Count complete pitch pairs across all trajectory data.","select sum(pitch_pairs) from coverage","select count(*) from balls where p5 is not null and p6 is not null"),
     ("Count leading-blank records with five tokens.","select count(*) from partial_pitch_review","select count(*) from balls where layout='leading_blank' and array_length(string_split(Ball_Line_Length,','))=5"),
     ("Count screened speeds strictly above 140 kph.","select countif(speed_kmph>140) from screened_balls","select count(*) from balls where speed_kmph>140 and speed_kmph<=165"),
-    ("What percentage of IPL 2026 tracking balls have a recorded shot type?","select 100*shots/deliveries from coverage where season_slug='ipl-2026'","select 100*count(Shot_type)/count(*) from balls where season_slug='ipl-2026'"),
-    ("What percentage of 2022 T20 World Cup tracking balls have a positive parsed speed before screening?","select 100*measured/deliveries from coverage where season_slug='t20-world-cup-2022'","select 100*countif(speed_kmph>0)/count(*) from balls where season_slug='t20-world-cup-2022'"),
+    ("In the IPL 2026 trajectory data, what percentage of balls have a recorded shot type?","select 100*shots/deliveries from coverage where season_slug='ipl-2026'","select 100*count(Shot_type)/count(*) from balls where season_slug='ipl-2026'"),
+    ("In the 2022 T20 World Cup trajectory data, what percentage of balls have a positive parsed speed before screening?","select 100*measured/deliveries from coverage where season_slug='t20-world-cup-2022'","select 100*countif(speed_kmph>0)/count(*) from balls where season_slug='t20-world-cup-2022'"),
     ("How many positive parsed speeds fall outside the 45–165 kph screen?","select count(speed_kmph) from speed_review","select (select count(speed_kmph) from balls)-(select count(speed_kmph) from screened_balls)"),
-    ("For tracking match ddkr04282022210505, what was Shreyas Iyer’s highest screened speed in kph?",
+    ("In the trajectory data for match ddkr04282022210505, what was Shreyas Iyer’s highest screened speed in kph?",
      "select max(speed_kmph) from screened_balls where match_id='ddkr04282022210505' and Bowler_Name='Shreyas Iyer'",
      "select max(try_cast(replace(Ball_Speed,'kph','') as double)) from balls where match_id='ddkr04282022210505' and Bowler_Name='Shreyas Iyer'"),
-    ("For tracking match mikp04162026270295, what was Shashank Singh’s lowest screened speed in kph?",
+    ("In the trajectory data for match mikp04162026270295, what was Shashank Singh’s lowest screened speed in kph?",
      "select min(speed_kmph) from screened_balls where match_id='mikp04162026270295' and Bowler_Name='Shashank Singh'",
      "select min(try_cast(replace(Ball_Speed,'kph','') as double)) from balls where match_id='mikp04162026270295' and Bowler_Name='Shashank Singh'")]:
     add("tracking","data" if len(CASES)<62 else "calculation",q,sql,ref)
@@ -213,7 +214,7 @@ judgement("cricsheet","Should standard CricBench T20 phase bands be applied to T
 judgement("cricsheet","When a team bowls no spin in an eligible fully classified innings, what happens to average spin overs per innings?",
     ["Drop the innings","Include it as zero","Impute league average"],"B",
     "select avg(x)=2 from (values(0),(4)) t(x)","All eligible innings belong in the denominator.")
-judgement("tracking","How should tracking mph-labelled readings enter a screened kph leaderboard?",
+judgement("tracking","How should mph-labelled readings in the trajectory data be handled in a screened kph leaderboard?",
     ["Treat as kph","Silently multiply by 1.609","Exclude and disclose"],"C",
     "select count(*)>0 and count(speed_kmph)=0 from screened_balls where speed_status='mph_unverified'",
     "The unit interpretation remains unverified.")
@@ -225,7 +226,7 @@ judgement("tracking","Can leading-blank five-token pitch candidates be pooled wi
     ["Yes if the commentary mentions a yorker","Keep them separate","Always fill missing P1 with zero"],"B",
     "select count(*)>0 and count(p5)=0 from balls where layout='leading_blank'",
     "The proposed layout is provisional.")
-judgement("tracking","An tracking fixture has a unique local date and delivery-count candidate. What does that establish?",
+judgement("tracking","A fixture in the trajectory data has a unique local date and delivery-count candidate. What does that establish?",
     ["Verified player linkage","Guaranteed delivery alignment","A provisional fixture link only"],"C",
     "select count(*)>0 from fixture_candidates","Match-level candidates do not establish delivery identity.")
 judgement("auction","A purchase has no individual bid rows. What can we conclude about competition?",
