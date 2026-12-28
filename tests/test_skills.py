@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = set("analyze players auction diagnose refresh cricmetric-refresh deep-dive "
-            "visualize create-site hawkeye-data-seek".split())
+            "visualize create-site hawkeye-data-seek tracking-fixtures".split())
 
 
 class Skills(unittest.TestCase):

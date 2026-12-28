@@ -26,7 +26,7 @@ with replay(release_id, "players") as db:
     print(db.sql("select field, count(*) from missing_fields group by field order by field").fetchall())
 ```
 
-For row-level review inspect identity_review, ambiguous_aliases and missing_fields on that connection. With trajectory data and Cricsheet installed, left join `fixtures` to `fixture_candidates` on `fixtures.match_id = fixture_candidates.tracking_match_id`. The trajectory data match ID keeps its existing SQL column name for compatibility. A candidate is a possible match only.
+For row-level review inspect identity_review, ambiguous_aliases and missing_fields on that connection. With trajectory data and Cricsheet installed, left join `fixtures` to `fixture_candidates` on `fixtures.match_id = fixture_candidates.tracking_match_id`. A candidate is a possible match only.
 
 ## Recovery boundaries
 

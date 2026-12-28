@@ -2,6 +2,12 @@
 
 Trajectory data imports are independent and targeted. No scheduled refresh, result-page crawling, or automatic network fallback. Ordinary CricBench queries read local data only.
 
+## Tracking fixture inventory
+
+Use the [tracking-fixtures skill](../.agents/skills/tracking-fixtures/SKILL.md) to record scorecard links in `data/tracking_fixtures.csv`. The inventory includes upcoming fixtures and can be updated from approved public listings without requesting any commentary feeds. The active tracking release and raw cache determine which deliveries are available locally. Keep the CSV with private project data.
+
+When a question requires a missing feed, preview the selected match and innings requests below and obtain explicit approval for that batch. Fixture discovery and feed acquisition have separate approvals.
+
 ## Asking for recent India T20Is
 
 From the CricBench root, first run the local planning command in the project environment.
@@ -16,7 +22,7 @@ Only the optional plan and connect(with_fixtures=True) use Cricsheet. fixture_ca
 
 ## Targeted updates
 
-1. Review local fixtures, match_coverage and raw inputs first. After explicit approval, obtain the exact scorecard URLs for the specific gaps. The [tracking importer](../pipelines/tracking/target.py) lists the accepted hosts. It does not discover scorecards from Cricsheet IDs. Use an existing season slug or t20i-YYYY for international fixtures outside the World Cup.
+1. Review local fixtures, match_coverage and raw inputs first. After explicit approval, obtain the exact scorecard URLs for the specific gaps. The importer uses the private `data/tracking_source.json` file with a `scorecard_hosts` array of approved hostnames and a `commentary_base_url` HTTPS directory. Local queries and retained-data rebuilds work without this file. Use an existing season slug or t20i-YYYY for international fixtures outside the World Cup.
 2. Preview with `python -B -m pipelines.tracking add --edition t20i-2026 URL1 URL2`. Substitute the actual links. No requests are made. Duplicates and every match with a local raw file are skipped. A link without tracking could mean no play. Do not blindly retry it.
 3. Only after approval, install the optional requests dependency from requirements-enrichment.txt if needed and append `--fetch`. Requests go to the source commentary feed for the selected innings, serially, with a two-second pause per request. There are no automatic retries or extra innings probes. Default is two innings. Use `--innings 1`, 3 or 4 only when the scorecard supports that expectation. Group matches by expected innings. A transport or parse failure stops the batch. Completed innings remain in data/tracking_cache for the next explicitly approved attempt. Existing raw matches are never automatically repaired or replaced.
 4. The active snapshot changes only after validation. Review coverage after each import. A nonempty response can still be incomplete. Compare with the scorecard when necessary. Do not label a single innings as a failure without evidence.

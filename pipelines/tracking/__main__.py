@@ -4,7 +4,7 @@ from datetime import date
 from pipelines.ingest import Store
 from . import connect
 from .provider import Tracking, validate
-from .target import Additional, requested
+from .target import Additional, load_source, requested
 from .plan import plan
 
 
@@ -42,11 +42,12 @@ def main():
         release = store.current("tracking")
         if args.command == "add":
             inputs = store.folder(release,raw=True)
-            urls = requested(args.urls, inputs)
+            feed_source = load_source()
+            urls = requested(args.urls, inputs, feed_source)
             print("Uncached matches", list(urls), "Maximum requests", len(urls)*args.innings)
             if not urls or not args.fetch:
                 return
-            release = store.ingest(Additional(inputs,args.edition,urls,args.innings),attempts=1)
+            release = store.ingest(Additional(inputs,args.edition,urls,args.innings,feed_source),attempts=1)
         if validate(store.folder(release)) != release["checks"]:
             raise ValueError("Release validation failed")
     print(store.folder(release),release["checks"])

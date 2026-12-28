@@ -47,7 +47,7 @@ def manifests(inputs):
             key = row["match_id"]
             if key in matches and matches[key][0] != path.parent.name:
                 raise ValueError(f"Multiple editions for {key}")
-            if key not in matches or row["match_url"].startswith("https://alternate-scores.example.invalid/"):
+            if key not in matches:
                 matches[key] = (path.parent.name, match_date(key), row["match_url"])
     return matches
 

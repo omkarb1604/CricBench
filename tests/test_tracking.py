@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -34,7 +35,16 @@ class Target(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.tmp = Path(tmp.name)
         self.key = "inen03052026268128"
-        self.url = "https://alternate-scores.example.invalid/cricket/ind-vs-eng-scorecard-"+self.key
+        self.url = "https://scores.example/cricket/ind-vs-eng-scorecard-"+self.key
+        self.feed_base = "https://feeds.example/cricket/"
+        config = self.tmp / "tracking_source.json"
+        config.write_text(json.dumps({
+            "scorecard_hosts": ["scores.example"],
+            "commentary_base_url": self.feed_base,
+        }))
+        config_patch = patch("pipelines.tracking.target.SOURCE_CONFIG", config)
+        config_patch.start()
+        self.addCleanup(config_patch.stop)
         self.payload = {"Commentary":[{"Isball":False},{"Isball":True,"Id":1,"Detail":"wd"},
                                      {"Isball":True,"Id":2,"Detail":"","Ball_Line_Length":",29,15,20,21"}]}
 
@@ -45,6 +55,7 @@ class Target(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             retrieve(self.key,self.tmp,get=get,pause=pause)
         self.assertEqual(pause.call_count,2)
+        get.assert_called_with(f"{self.feed_base}{self.key}_commentary_all_2.json")
         get = Mock(return_value=self.payload)
         self.assertEqual(len(retrieve(self.key,self.tmp,get=get,pause=pause)),4)
         self.assertEqual(get.call_count,1)

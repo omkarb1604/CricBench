@@ -6,6 +6,7 @@ Read instructions/core.md first. Choose by intent and combine relevant skills. F
 - [players](../.agents/skills/players/SKILL.md) — Resolve player identities, styles, ages, countries, roles and missing metadata in CricBench.
 - [auction](../.agents/skills/auction/SKILL.md) — Analyze IPL auctions or update a season including bids, RTM, purses and rosters.
 - [hawkeye-data-seek](../.agents/skills/hawkeye-data-seek/SKILL.md) — Answer cricket speed, pitch line, length and shot questions or plan targeted trajectory data imports.
+- [tracking-fixtures](../.agents/skills/tracking-fixtures/SKILL.md) — Maintain the tracking scorecard inventory and plan approved feeds for selected matches.
 - [refresh](../.agents/skills/refresh/SKILL.md) — Run manual Cricsheet and ESPN refreshes with change reports or verify retained data offline.
 - [cricmetric-refresh](../.agents/skills/cricmetric-refresh/SKILL.md) — Review Cricmetric style recovery only when explicitly requested for missing player types.
 - [deep-dive](../.agents/skills/deep-dive/SKILL.md) — Investigate cricket claims, historical context and statistical uncertainty beyond a simple lookup.
